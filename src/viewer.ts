@@ -111,13 +111,13 @@ export function createRailViewer(host: HTMLElement, options: ViewerOptions) {
     });
   }
   async function setSelection(selection: Selection) {
+    const parts = assembly(selection);
     const request = ++version;
     scene.remove(group);
     disposeGroup(group);
     group = new THREE.Group();
     scene.add(group);
     try {
-      const parts = assembly(selection);
       const names = [
         ...new Set(parts.flatMap((p) => (p.asset ? [p.asset] : []))),
       ];

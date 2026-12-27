@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { selections, productId } from "../../src/assembly";
+import { selections, productId, type Selection } from "../../src/assembly";
 for (const s of selections)
   test(`${productId(s)} renders with correct part counts`, async ({ page }) => {
     const errors: string[] = [];
@@ -13,7 +13,13 @@ for (const s of selections)
     await page.locator("[name=height]").selectOption(s.height);
     await page.locator("[name=width]").selectOption(String(s.width));
     await page.locator(`[name=style][value=${s.style}]`).check();
-    await page.locator(`[name=color][value=${s.color}]`).check();
+    await expect(page.locator("[name=color]")).toHaveCount(0);
+    await expect(page.locator(".resin")).toHaveText(
+      s.style === "NY" ? "9000HE Resin / 白" : "JLC Black Resin / 黒",
+    );
+    await expect(page.locator(".help")).toContainText(
+      s.style === "NY" ? "黒のナイロンバー" : "銀色のM3ナット",
+    );
     await expect(page.locator(".product-id")).toHaveText(productId(s));
     await expect(page.locator(".scene-message")).toHaveAttribute(
       "data-state",
@@ -31,14 +37,17 @@ for (const s of selections)
       `${count}部品を表示中`,
     );
     await expect(page.locator("canvas")).toBeVisible();
-    if (
-      (s.style === "NY" && s.color === "WH") ||
-      (s.style === "NU" && s.color === "BK")
-    )
-      await page.screenshot({
-        path: `docs/screenshots/${productId(s)}.png`,
-        fullPage: true,
-      });
+    await expect(page.locator("tbody td:last-child")).toHaveText([
+      "2",
+      ...(s.height === "7U" ? ["2"] : []),
+      String((s.height === "7U" ? 6 : 2) * (s.style === "NU" ? s.width : 1)),
+      "2",
+      ...(s.height === "7U" ? ["4", "2"] : ["2"]),
+    ]);
+    await page.screenshot({
+      path: `test-results/screenshots/${productId(s)}.png`,
+      fullPage: true,
+    });
     expect(errors).toEqual([]);
     expect(failures).toEqual([]);
   });
@@ -46,7 +55,7 @@ test("exploded view and mobile controls", async ({ page }) => {
   await page.goto("/");
   await page.locator("[name=width]").selectOption("60");
   await page.locator("[name=style][value=NU]").check();
-  await page.locator("[name=color][value=BK]").check();
+
   await expect(page.locator(".scene-message")).toHaveAttribute(
     "data-state",
     "ready",
@@ -55,7 +64,7 @@ test("exploded view and mobile controls", async ({ page }) => {
   await page.getByRole("button", { name: "全体・リセット" }).click();
   await page.locator(".explode").fill("100");
   await page.screenshot({
-    path: "docs/screenshots/exploded.png",
+    path: "test-results/screenshots/exploded.png",
     fullPage: true,
   });
   await page.locator(".explode").fill("0");
@@ -63,7 +72,7 @@ test("exploded view and mobile controls", async ({ page }) => {
   await page.locator("[data-layer=panel]").check();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({
-    path: "docs/screenshots/mobile.png",
+    path: "test-results/screenshots/mobile.png",
     fullPage: true,
   });
   expect(
@@ -185,11 +194,13 @@ test("integration lifecycle, camera, visibility, explode, rapid selection and CS
 
 declare global {
   interface Window {
+    changes: Selection[];
+    mountPreview: typeof import("../../src/preview").mountRailPreview;
     rail: ReturnType<typeof import("../../src/preview").mountRailPreview>;
   }
 }
 
-test("insert colors stay independent of body and nuts are instanced", async ({
+test("body and insert colors match all eight selections and nuts are instanced", async ({
   page,
 }) => {
   await page.goto("/tests/browser/fixture.html");
@@ -200,6 +211,12 @@ test("insert colors stay independent of body and nuts are instanced", async ({
       "ready",
     );
     const items = await page.evaluate(() => window.rail.snapshot()!.items);
+    const bodies = items.filter((x) => /^(single|double)-/.test(x.id));
+    expect(bodies).toHaveLength(s.height === "3U" ? 2 : 4);
+    expect(
+      bodies.every((x) => x.color === (s.style === "NY" ? 0xf8f6ee : 0x282c31)),
+    ).toBe(true);
+    expect(items.filter((x) => x.id.startsWith("frame"))).toHaveLength(2);
     const inserts = items.filter((x) =>
       x.id.startsWith(s.style === "NY" ? "bar-" : "nuts-"),
     );
@@ -209,15 +226,28 @@ test("insert colors stay independent of body and nuts are instanced", async ({
       expect(item.instances).toBe(s.style === "NU" ? s.width : 0);
     }
   }
+});
+
+test("7U nut visibility and panel surfaces", async ({ page }) => {
+  await page.goto("/tests/browser/fixture.html");
+  await page.evaluate(() =>
+    window.rail.setSelection({
+      height: "7U",
+      width: 60,
+      style: "NU",
+      color: "BK",
+    }),
+  );
+  await page.locator("[data-state=ready]").waitFor();
   await page.locator(".explode").fill("100");
   await page.screenshot({
-    path: "docs/screenshots/nuts-exploded.png",
+    path: "test-results/screenshots/nuts-exploded.png",
     fullPage: true,
   });
   for (const view of ["side", "left"]) {
     await page.locator(`[data-view=${view}]`).click();
     await page.screenshot({
-      path: `docs/screenshots/panel-${view}.png`,
+      path: `test-results/screenshots/panel-${view}.png`,
       fullPage: true,
     });
   }
@@ -228,8 +258,11 @@ test("insert colors stay independent of body and nuts are instanced", async ({
     ),
   ).toHaveLength(6);
   await page.locator("[data-layer=nut]").check();
-  await page.locator("[name=height]").selectOption("3U");
-  await page.locator("[name=width]").selectOption("40");
+});
+
+test("3U nut detail", async ({ page }) => {
+  await page.goto("/tests/browser/fixture.html");
+  await page.locator("[name=style][value=NU]").check();
   await expect(page.locator(".scene-message")).toHaveAttribute(
     "data-state",
     "ready",
@@ -239,5 +272,55 @@ test("insert colors stay independent of body and nuts are instanced", async ({
     await page.getByRole("button", { name: "拡大", exact: true }).click();
   await page
     .locator("canvas")
-    .screenshot({ path: "docs/screenshots/nut-detail.png" });
+    .screenshot({ path: "test-results/screenshots/nut-detail.png" });
+});
+
+test("invalid mount and updates leave DOM, viewer and callbacks intact", async ({
+  page,
+}) => {
+  await page.goto("/tests/browser/fixture.html");
+  await page.locator("[data-state=ready]").waitFor();
+  const results = await page.evaluate((variants) => {
+    const host = document.querySelector<HTMLElement>("#fixture")!;
+    const before = host.innerHTML,
+      snapshot = window.rail.snapshot();
+    const errors = [];
+    for (const s of variants) {
+      const selection: Selection = {
+        ...s,
+        color: s.style === "NU" ? "WH" : "BK",
+      };
+      for (const run of [
+        () => window.mountPreview(host, { selection }),
+        () => window.rail.setSelection(selection),
+      ]) {
+        try {
+          run();
+        } catch (error) {
+          errors.push((error as Error).message);
+        }
+      }
+    }
+    return {
+      errors,
+      unchanged:
+        before === host.innerHTML &&
+        JSON.stringify(snapshot) === JSON.stringify(window.rail.snapshot()),
+      changes: window.changes,
+    };
+  }, selections);
+  expect(results).toEqual({
+    errors: Array(16).fill("未対応の構成です"),
+    unchanged: true,
+    changes: [selections[0]],
+  });
+  await page.locator("[name=style]:checked").press("ArrowDown");
+  await expect(page.locator(".product-id")).toHaveText("RAIL-3U-NU-BK-40");
+  await page.locator("[name=style]:checked").press("ArrowUp");
+  await expect(page.locator(".product-id")).toHaveText("RAIL-3U-NY-WH-40");
+  expect(await page.evaluate(() => window.changes)).toEqual([
+    selections[0],
+    selections[1],
+    selections[0],
+  ]);
 });

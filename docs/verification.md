@@ -9,18 +9,18 @@
 
 ### 比較画像
 
-main `68e354c` と変更後の `/` を Chromium 156.0.8078.4（SwiftShader、DPR 1）で撮影。各構成の読込完了後に「全体・リセット」を適用した全ページ画像。変更前は色を明示選択し、変更後は方式に応じた固定色を使用。
+main `68e354c` と変更後の `/` を Chromium 156.0.8078.4（SwiftShader、DPR 1）で撮影。各構成の読込完了後に「全体・リセット」を適用した全ページ画像。変更前は色を明示選択し、変更後は方式に応じた固定色を使用。内部色を確認するため、変更後の1200×980で分解表示100%のキャンバスも撮影。
 
-| 商品ID | 390 × 844 | 1440 × 900 |
-| --- | --- | --- |
-| RAIL-3U-NY-WH-40 | [変更前](screenshots/fixed/base-390-RAIL-3U-NY-WH-40.png) [変更後](screenshots/fixed/head-390-RAIL-3U-NY-WH-40.png) | [変更前](screenshots/fixed/base-1440-RAIL-3U-NY-WH-40.png) [変更後](screenshots/fixed/head-1440-RAIL-3U-NY-WH-40.png) |
-| RAIL-3U-NU-BK-40 | [変更前](screenshots/fixed/base-390-RAIL-3U-NU-BK-40.png) [変更後](screenshots/fixed/head-390-RAIL-3U-NU-BK-40.png) | [変更前](screenshots/fixed/base-1440-RAIL-3U-NU-BK-40.png) [変更後](screenshots/fixed/head-1440-RAIL-3U-NU-BK-40.png) |
-| RAIL-3U-NY-WH-60 | [変更前](screenshots/fixed/base-390-RAIL-3U-NY-WH-60.png) [変更後](screenshots/fixed/head-390-RAIL-3U-NY-WH-60.png) | [変更前](screenshots/fixed/base-1440-RAIL-3U-NY-WH-60.png) [変更後](screenshots/fixed/head-1440-RAIL-3U-NY-WH-60.png) |
-| RAIL-3U-NU-BK-60 | [変更前](screenshots/fixed/base-390-RAIL-3U-NU-BK-60.png) [変更後](screenshots/fixed/head-390-RAIL-3U-NU-BK-60.png) | [変更前](screenshots/fixed/base-1440-RAIL-3U-NU-BK-60.png) [変更後](screenshots/fixed/head-1440-RAIL-3U-NU-BK-60.png) |
-| RAIL-7U-NY-WH-40 | [変更前](screenshots/fixed/base-390-RAIL-7U-NY-WH-40.png) [変更後](screenshots/fixed/head-390-RAIL-7U-NY-WH-40.png) | [変更前](screenshots/fixed/base-1440-RAIL-7U-NY-WH-40.png) [変更後](screenshots/fixed/head-1440-RAIL-7U-NY-WH-40.png) |
-| RAIL-7U-NU-BK-40 | [変更前](screenshots/fixed/base-390-RAIL-7U-NU-BK-40.png) [変更後](screenshots/fixed/head-390-RAIL-7U-NU-BK-40.png) | [変更前](screenshots/fixed/base-1440-RAIL-7U-NU-BK-40.png) [変更後](screenshots/fixed/head-1440-RAIL-7U-NU-BK-40.png) |
-| RAIL-7U-NY-WH-60 | [変更前](screenshots/fixed/base-390-RAIL-7U-NY-WH-60.png) [変更後](screenshots/fixed/head-390-RAIL-7U-NY-WH-60.png) | [変更前](screenshots/fixed/base-1440-RAIL-7U-NY-WH-60.png) [変更後](screenshots/fixed/head-1440-RAIL-7U-NY-WH-60.png) |
-| RAIL-7U-NU-BK-60 | [変更前](screenshots/fixed/base-390-RAIL-7U-NU-BK-60.png) [変更後](screenshots/fixed/head-390-RAIL-7U-NU-BK-60.png) | [変更前](screenshots/fixed/base-1440-RAIL-7U-NU-BK-60.png) [変更後](screenshots/fixed/head-1440-RAIL-7U-NU-BK-60.png) |
+| 商品ID | 390 × 844 | 1440 × 900 | 分解表示（変更後） |
+| --- | --- | --- | --- |
+| RAIL-3U-NY-WH-40 | [変更前](screenshots/fixed/base-390-RAIL-3U-NY-WH-40.png) [変更後](screenshots/fixed/head-390-RAIL-3U-NY-WH-40.png) | [変更前](screenshots/fixed/base-1440-RAIL-3U-NY-WH-40.png) [変更後](screenshots/fixed/head-1440-RAIL-3U-NY-WH-40.png) | [分解](screenshots/fixed/explode-RAIL-3U-NY-WH-40.png) |
+| RAIL-3U-NU-BK-40 | [変更前](screenshots/fixed/base-390-RAIL-3U-NU-BK-40.png) [変更後](screenshots/fixed/head-390-RAIL-3U-NU-BK-40.png) | [変更前](screenshots/fixed/base-1440-RAIL-3U-NU-BK-40.png) [変更後](screenshots/fixed/head-1440-RAIL-3U-NU-BK-40.png) | [分解](screenshots/fixed/explode-RAIL-3U-NU-BK-40.png) |
+| RAIL-3U-NY-WH-60 | [変更前](screenshots/fixed/base-390-RAIL-3U-NY-WH-60.png) [変更後](screenshots/fixed/head-390-RAIL-3U-NY-WH-60.png) | [変更前](screenshots/fixed/base-1440-RAIL-3U-NY-WH-60.png) [変更後](screenshots/fixed/head-1440-RAIL-3U-NY-WH-60.png) | [分解](screenshots/fixed/explode-RAIL-3U-NY-WH-60.png) |
+| RAIL-3U-NU-BK-60 | [変更前](screenshots/fixed/base-390-RAIL-3U-NU-BK-60.png) [変更後](screenshots/fixed/head-390-RAIL-3U-NU-BK-60.png) | [変更前](screenshots/fixed/base-1440-RAIL-3U-NU-BK-60.png) [変更後](screenshots/fixed/head-1440-RAIL-3U-NU-BK-60.png) | [分解](screenshots/fixed/explode-RAIL-3U-NU-BK-60.png) |
+| RAIL-7U-NY-WH-40 | [変更前](screenshots/fixed/base-390-RAIL-7U-NY-WH-40.png) [変更後](screenshots/fixed/head-390-RAIL-7U-NY-WH-40.png) | [変更前](screenshots/fixed/base-1440-RAIL-7U-NY-WH-40.png) [変更後](screenshots/fixed/head-1440-RAIL-7U-NY-WH-40.png) | [分解](screenshots/fixed/explode-RAIL-7U-NY-WH-40.png) |
+| RAIL-7U-NU-BK-40 | [変更前](screenshots/fixed/base-390-RAIL-7U-NU-BK-40.png) [変更後](screenshots/fixed/head-390-RAIL-7U-NU-BK-40.png) | [変更前](screenshots/fixed/base-1440-RAIL-7U-NU-BK-40.png) [変更後](screenshots/fixed/head-1440-RAIL-7U-NU-BK-40.png) | [分解](screenshots/fixed/explode-RAIL-7U-NU-BK-40.png) |
+| RAIL-7U-NY-WH-60 | [変更前](screenshots/fixed/base-390-RAIL-7U-NY-WH-60.png) [変更後](screenshots/fixed/head-390-RAIL-7U-NY-WH-60.png) | [変更前](screenshots/fixed/base-1440-RAIL-7U-NY-WH-60.png) [変更後](screenshots/fixed/head-1440-RAIL-7U-NY-WH-60.png) | [分解](screenshots/fixed/explode-RAIL-7U-NY-WH-60.png) |
+| RAIL-7U-NU-BK-60 | [変更前](screenshots/fixed/base-390-RAIL-7U-NU-BK-60.png) [変更後](screenshots/fixed/head-390-RAIL-7U-NU-BK-60.png) | [変更前](screenshots/fixed/base-1440-RAIL-7U-NU-BK-60.png) [変更後](screenshots/fixed/head-1440-RAIL-7U-NU-BK-60.png) | [分解](screenshots/fixed/explode-RAIL-7U-NU-BK-60.png) |
 
 ## 旧16構成の検証履歴
 

@@ -114,3 +114,26 @@ describe("fixed color selections", () => {
       }
     });
 });
+
+it("does not trust edits to the exported catalog or its entries", () => {
+  const original = selections.map((s) => ({ ...s }));
+  try {
+    selections[0].color = "BK";
+    selections.splice(1, selections.length - 1, {
+      ...original[1],
+      color: "WH",
+    });
+    for (const s of original) {
+      const inverse: Selection = {
+        ...s,
+        color: s.style === "NY" ? "BK" : "WH",
+      };
+      for (const check of [validateSelection, bom, assembly]) {
+        expect(() => check(inverse)).toThrow("未対応の構成です");
+        expect(() => check(s)).not.toThrow();
+      }
+    }
+  } finally {
+    selections.splice(0, selections.length, ...original);
+  }
+});

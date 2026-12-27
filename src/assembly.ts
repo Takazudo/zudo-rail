@@ -26,7 +26,7 @@ export const initialSelection: Selection = {
   style: "NY",
   color: railStyles.NY.color,
 };
-export const selections: Selection[] = (["3U", "7U"] as const).flatMap(
+const supportedSelections: Selection[] = (["3U", "7U"] as const).flatMap(
   (height) =>
     ([40, 60] as const).flatMap((width) =>
       (["NY", "NU"] as const).map((style) => ({
@@ -37,9 +37,12 @@ export const selections: Selection[] = (["3U", "7U"] as const).flatMap(
       })),
     ),
 );
+// Keep the public catalog mutable without sharing entries with validation.
+export const selections = supportedSelections.map((s) => ({ ...s }));
+
 export function validateSelection(s: Selection) {
   if (
-    !selections.some(
+    !supportedSelections.some(
       (x) =>
         x.height === s?.height &&
         x.width === s.width &&

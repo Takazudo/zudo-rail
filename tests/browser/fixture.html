@@ -9,6 +9,8 @@
     <div id="fixture"></div>
     <script type="module">
       import { mountRailPreview } from "/src/preview.ts";
+      import { selections } from "/src/assembly.ts";
+      window.catalog = selections;
       window.mountPreview = mountRailPreview;
       window.changes = [];
       window.rail = mountRailPreview(document.querySelector("#fixture"), {

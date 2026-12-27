@@ -195,6 +195,7 @@ test("integration lifecycle, camera, visibility, explode, rapid selection and CS
 declare global {
   interface Window {
     changes: Selection[];
+    catalog: Selection[];
     mountPreview: typeof import("../../src/preview").mountRailPreview;
     rail: ReturnType<typeof import("../../src/preview").mountRailPreview>;
   }
@@ -322,5 +323,55 @@ test("invalid mount and updates leave DOM, viewer and callbacks intact", async (
     selections[0],
     selections[1],
     selections[0],
+  ]);
+});
+
+test("catalog mutation cannot authorize inverse colors or disable valid IDs", async ({
+  page,
+}) => {
+  await page.goto("/tests/browser/fixture.html");
+  await page.locator("[data-state=ready]").waitFor();
+  const result = await page.evaluate((valid) => {
+    const host = document.querySelector<HTMLElement>("#fixture")!;
+    const state = () =>
+      JSON.stringify([host.innerHTML, window.rail.snapshot(), window.changes]);
+    const before = state();
+    window.catalog[0].color = "BK";
+    window.catalog.splice(1, window.catalog.length - 1, {
+      ...valid[1],
+      color: "WH",
+    });
+    const errors = [];
+    for (const selection of window.catalog) {
+      for (const run of [
+        () => window.rail.setSelection(selection),
+        () => window.mountPreview(host, { selection }),
+      ]) {
+        try {
+          run();
+        } catch (error) {
+          errors.push((error as Error).message);
+        }
+      }
+    }
+    return {
+      errors,
+      unchanged: before === state(),
+      id: host.querySelector(".product-id")?.textContent,
+    };
+  }, selections);
+  expect(result).toEqual({
+    errors: Array(4).fill("未対応の構成です"),
+    unchanged: true,
+    id: "RAIL-3U-NY-WH-40",
+  });
+  for (const s of selections) {
+    await page.evaluate((s) => window.rail.setSelection(s), s);
+    await page.locator("[data-state=ready]").waitFor();
+    await expect(page.locator(".product-id")).toHaveText(productId(s));
+  }
+  expect(await page.evaluate(() => window.changes)).toEqual([
+    selections[0],
+    ...selections,
   ]);
 });

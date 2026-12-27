@@ -15,6 +15,12 @@ const assets = import.meta.glob("../working/*.stl", {
   import: "default",
   eager: true,
 }) as Record<string, string>;
+function selectionSnapshot(input: Selection): Selection {
+  const snapshot = { ...input };
+  validateSelection(snapshot);
+  return snapshot;
+}
+
 export function mountRailPreview(
   host: HTMLElement,
   config: {
@@ -24,8 +30,8 @@ export function mountRailPreview(
     onError?: (error: Error) => void;
   } = {},
 ) {
-  if (config.selection !== undefined) validateSelection(config.selection);
-  let selection = { ...(config.selection ?? initialSelection) };
+  const { selection: requested = initialSelection } = config;
+  let selection = selectionSnapshot(requested);
   host.classList.add("rail-preview");
   host.innerHTML = `<header><a class="brand" href="https://github.com/Takazudo/zudo-rail">TAKAZUDO MODULAR</a><span class="wip">WORK IN PROGRESS</span><h1>ZUDO <span>RAIL</span></h1><p>レールを選び、構造を見る。</p></header>
   <main><section class="scene" aria-label="組立プレビュー"><div class="scene-heading"><span id="variant"></span><span>実寸 STL＋近似ナット / mm</span></div><div class="viewport"></div><div class="scene-message" role="status" aria-live="polite"></div><div class="toolbar" aria-label="視点操作"><button data-view="iso">全体・リセット</button><button data-view="front">正面</button><button data-view="side">側面</button><button data-view="left">反対側面</button><button data-zoom="in" aria-label="拡大">＋</button><button data-zoom="out" aria-label="縮小">−</button></div><p class="gesture">ドラッグで回転 · ホイールで拡大 · 二本指で移動・拡大</p></section>
@@ -131,8 +137,7 @@ export function mountRailPreview(
     { signal: abort.signal },
   );
   function setSelection(next: Selection) {
-    validateSelection(next);
-    selection = { ...next };
+    selection = selectionSnapshot(next);
     update();
   }
   update();

@@ -195,6 +195,7 @@ test("integration lifecycle, camera, visibility, explode, rapid selection and CS
 declare global {
   interface Window {
     changes: Selection[];
+    initialSelection: Selection;
     catalog: Selection[];
     mountPreview: typeof import("../../src/preview").mountRailPreview;
     rail: ReturnType<typeof import("../../src/preview").mountRailPreview>;
@@ -374,4 +375,77 @@ test("catalog mutation cannot authorize inverse colors or disable valid IDs", as
     selections[0],
     ...selections,
   ]);
+});
+
+test("invalid exported defaults fail before mounting or subscribing", async ({
+  page,
+}) => {
+  await page.goto("/tests/browser/fixture.html");
+  await page.locator("[data-state=ready]").waitFor();
+  await expect(page.locator(".product-id")).toHaveText("RAIL-3U-NY-WH-40");
+  const attempts = await page.evaluate(() => {
+    const original = { ...window.initialSelection };
+    try {
+      return (["NY", "NU"] as const).map((style) => {
+        Object.assign(window.initialSelection, {
+          style,
+          color: style === "NY" ? "BK" : "WH",
+        });
+        const host = document.createElement("div");
+        const child = host.appendChild(document.createElement("button"));
+        let subscriptions = 0,
+          callbacks = 0;
+        const listen = host.addEventListener.bind(host);
+        host.addEventListener = (
+          ...args: Parameters<HTMLElement["addEventListener"]>
+        ) => {
+          subscriptions++;
+          listen(...args);
+        };
+        let error = "";
+        try {
+          window.mountPreview(host, {
+            onSelection: () => callbacks++,
+            onError: () => callbacks++,
+          });
+        } catch (e) {
+          error = (e as Error).message;
+        }
+        return {
+          error,
+          subscriptions,
+          callbacks,
+          originalChild: host.firstChild === child,
+          className: host.className,
+          canvases: host.querySelectorAll("canvas").length,
+        };
+      });
+    } finally {
+      Object.assign(window.initialSelection, original);
+    }
+  });
+  expect(attempts).toEqual(
+    Array(2).fill({
+      error: "未対応の構成です",
+      subscriptions: 0,
+      callbacks: 0,
+      originalChild: true,
+      className: "",
+      canvases: 0,
+    }),
+  );
+  await page.evaluate(() => {
+    window.rail.dispose();
+    window.initialSelection.color = "BK";
+    window.rail = window.mountPreview(
+      document.querySelector<HTMLElement>("#fixture")!,
+      {
+        selection: { height: "3U", width: 40, style: "NU", color: "BK" },
+      },
+    );
+  });
+  await page.locator("[data-state=ready]").waitFor();
+  await expect(page.locator(".product-id")).toHaveText("RAIL-3U-NU-BK-40");
+  await page.evaluate(() => window.rail.dispose());
+  await expect(page.locator("#fixture")).toBeEmpty();
 });

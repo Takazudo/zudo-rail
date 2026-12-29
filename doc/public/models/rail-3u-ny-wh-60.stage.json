@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "title": "RAIL-3U-NY-WH-60",
+  "background": "slate",
+  "sources": [
+    {
+      "id": "model",
+      "url": "rail-3u-ny-wh-60.glb"
+    }
+  ],
+  "partPattern": "^([^~]+)",
+  "layers": [
+    {
+      "id": "body",
+      "label": "レール本体",
+      "layers": [
+        {
+          "id": "body-bottom",
+          "label": "single 下",
+          "match": [
+            "single-0"
+          ],
+          "explode": [
+            0,
+            -25,
+            0
+          ]
+        },
+        {
+          "id": "body-top",
+          "label": "single 上",
+          "match": [
+            "single-1"
+          ],
+          "explode": [
+            0,
+            25,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bar",
+      "label": "ナイロンバー",
+      "layers": [
+        {
+          "id": "bar-bottom",
+          "label": "single 下",
+          "match": [
+            "bar-single-0"
+          ],
+          "explode": [
+            0,
+            -25,
+            32
+          ]
+        },
+        {
+          "id": "bar-top",
+          "label": "single 上",
+          "match": [
+            "bar-single-1"
+          ],
+          "explode": [
+            0,
+            25,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frame",
+      "label": "サイドフレーム",
+      "layers": [
+        {
+          "id": "frame-left",
+          "label": "左",
+          "match": [
+            "frame3u--1-0"
+          ],
+          "explode": [
+            -55,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "frame-right",
+          "label": "右",
+          "match": [
+            "frame3u-1-0"
+          ],
+          "explode": [
+            55,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pad",
+      "label": "パッド",
+      "layers": [
+        {
+          "id": "pad-left",
+          "label": "左",
+          "match": [
+            "pad3u--1-1"
+          ],
+          "explode": [
+            -30,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "pad-right",
+          "label": "右",
+          "match": [
+            "pad3u-1-1"
+          ],
+          "explode": [
+            30,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "parts": {
+    "single-0": {
+      "label": "ナイロンバーレール single 60HP 下",
+      "facts": [
+        [
+          "材質",
+          "9000HE Resin / 白"
+        ],
+        [
+          "元データ",
+          "cad/rails/nylon-single-v3-60hp.stl"
+        ]
+      ],
+      "href": "/docs/catalog/parts/rail-ny-single-60/",
+      "linkLabel": "部品ページを見る"
+    },
+    "bar-single-0": {
+      "label": "ナイロンバー 60HP 下",
+      "facts": [
+        [
+          "材質",
+          "黒 / JLC3DP ナイロン（本体樹脂とは別）"
+        ],
+        [
+          "元データ",
+          "cad/rails/bar-60hp.stl"
+        ],
+        [
+          "座り位置",
+          "溝寸法からの推定（実機未検証）"
+        ]
+      ],
+      "href": "/docs/catalog/parts/bar-60/",
+      "linkLabel": "部品ページを見る"
+    },
+    "single-1": {
+      "label": "ナイロンバーレール single 60HP 上",
+      "facts": [
+        [
+          "材質",
+          "9000HE Resin / 白"
+        ],
+        [
+          "元データ",
+          "cad/rails/nylon-single-v3-60hp.stl"
+        ]
+      ],
+      "href": "/docs/catalog/parts/rail-ny-single-60/",
+      "linkLabel": "部品ページを見る"
+    },
+    "bar-single-1": {
+      "label": "ナイロンバー 60HP 上",
+      "facts": [
+        [
+          "材質",
+          "黒 / JLC3DP ナイロン（本体樹脂とは別）"
+        ],
+        [
+          "元データ",
+          "cad/rails/bar-60hp.stl"
+        ],
+        [
+          "座り位置",
+          "溝寸法からの推定（実機未検証）"
+        ]
+      ],
+      "href": "/docs/catalog/parts/bar-60/",
+      "linkLabel": "部品ページを見る"
+    },
+    "frame3u--1-0": {
+      "label": "サイドフレーム 3U 左",
+      "facts": [
+        [
+          "材質",
+          "アルミPCB 1.6 mm / 左右各1枚"
+        ],
+        [
+          "元データ",
+          "cad/panels/zb-side-frame-3u/zd-side-frame-3u.kicad_pcb"
+        ]
+      ],
+      "href": "/docs/catalog/parts/side-frame-3u/",
+      "linkLabel": "部品ページを見る"
+    },
+    "pad3u--1-1": {
+      "label": "パッド 3U 左",
+      "facts": [
+        [
+          "材質",
+          "アルミPCB 1.6 mm"
+        ],
+        [
+          "元データ",
+          "cad/panels/zb-side-frame-pad-3u/3u-padder.kicad_pcb"
+        ]
+      ],
+      "href": "/docs/catalog/parts/pad-3u/",
+      "linkLabel": "部品ページを見る"
+    },
+    "frame3u-1-0": {
+      "label": "サイドフレーム 3U 右",
+      "facts": [
+        [
+          "材質",
+          "アルミPCB 1.6 mm / 左右各1枚"
+        ],
+        [
+          "元データ",
+          "cad/panels/zb-side-frame-3u/zd-side-frame-3u.kicad_pcb"
+        ]
+      ],
+      "href": "/docs/catalog/parts/side-frame-3u/",
+      "linkLabel": "部品ページを見る"
+    },
+    "pad3u-1-1": {
+      "label": "パッド 3U 右",
+      "facts": [
+        [
+          "材質",
+          "アルミPCB 1.6 mm"
+        ],
+        [
+          "元データ",
+          "cad/panels/zb-side-frame-pad-3u/3u-padder.kicad_pcb"
+        ]
+      ],
+      "href": "/docs/catalog/parts/pad-3u/",
+      "linkLabel": "部品ページを見る"
+    }
+  },
+  "scenes": [
+    {
+      "id": "assembled",
+      "label": "組立",
+      "view": "iso",
+      "explode": 0
+    },
+    {
+      "id": "exploded",
+      "label": "分解",
+      "view": "iso",
+      "explode": 1
+    }
+  ]
+}

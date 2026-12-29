@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "title": "RAIL-3U-NU-BK-40",
+  "background": "slate",
+  "sources": [
+    {
+      "id": "model",
+      "url": "rail-3u-nu-bk-40.glb"
+    }
+  ],
+  "partPattern": "^([^~]+)",
+  "layers": [
+    {
+      "id": "body",
+      "label": "レール本体",
+      "layers": [
+        {
+          "id": "body-bottom",
+          "label": "single 下",
+          "match": [
+            "single-0"
+          ],
+          "explode": [
+            0,
+            -25,
+            0
+          ]
+        },
+        {
+          "id": "body-top",
+          "label": "single 上",
+          "match": [
+            "single-1"
+          ],
+          "explode": [
+            0,
+            25,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nut",
+      "label": "M3スライドナット（表示用近似）",
+      "layers": [
+        {
+          "id": "nut-bottom",
+          "label": "single 下",
+          "match": [
+            "nuts-single-0"
+          ],
+          "explode": [
+            0,
+            -25,
+            32
+          ]
+        },
+        {
+          "id": "nut-top",
+          "label": "single 上",
+          "match": [
+            "nuts-single-1"
+          ],
+          "explode": [
+            0,
+            25,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frame",
+      "label": "サイドフレーム",
+      "layers": [
+        {
+          "id": "frame-left",
+          "label": "左",
+          "match": [
+            "frame3u--1-0"
+          ],
+          "explode": [
+            -55,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "frame-right",
+          "label": "右",
+          "match": [
+            "frame3u-1-0"
+          ],
+          "explode": [
+            55,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pad",
+      "label": "パッド",
+      "layers": [
+        {
+          "id": "pad-left",
+          "label": "左",
+          "match": [
+            "pad3u--1-1"
+          ],
+          "explode": [
+            -30,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "pad-right",
+          "label": "右",
+          "match": [
+            "pad3u-1-1"
+          ],
+          "explode": [
+            30,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "parts": {
+    "single-0": {
+      "label": "金属ナットレール single 40HP 下",
+      "facts": [
+        [
+          "材質",
+          "JLC Black Resin / 黒"
+        ],
+        [
+          "元データ",
+          "cad/rails/nuts-single-v3-40hp.stl"
+        ]
+      ],
+      "href": "/docs/catalog/parts/rail-nu-single-40/",
+      "linkLabel": "部品ページを見る"
+    },
+    "nuts-single-0": {
+      "label": "M3スライドナット（表示用近似） 下",
+      "facts": [
+        [
+          "材質",
+          "銀色 / M3 炭素鋼（表示形状は近似）"
+        ],
+        [
+          "形状",
+          "商品写真と溝寸法からの表示用近似。製造CADではない"
+        ],
+        [
+          "数量",
+          "40個"
+        ],
+        [
+          "配置",
+          "1HP間隔の例示。実際の位置はモジュールによる"
+        ]
+      ],
+      "href": "/docs/catalog/parts/slide-nut-m3/",
+      "linkLabel": "部品ページを見る"
+    },
+    "single-1": {
+      "label": "金属ナットレール single 40HP 上",
+      "facts": [
+        [
+          "材質",
+          "JLC Black Resin / 黒"
+        ],
+        [
+          "元データ",
+          "cad/rails/nuts-single-v3-40hp.stl"
+        ]
+      ],
+      "href": "/docs/catalog/parts/rail-nu-single-40/",
+      "linkLabel": "部品ページを見る"
+    },
+    "nuts-single-1": {
+      "label": "M3スライドナット（表示用近似） 上",
+      "facts": [
+        [
+          "材質",
+          "銀色 / M3 炭素鋼（表示形状は近似）"
+        ],
+        [
+          "形状",
+          "商品写真と溝寸法からの表示用近似。製造CADではない"
+        ],
+        [
+          "数量",
+          "40個"
+        ],
+        [
+          "配置",
+          "1HP間隔の例示。実際の位置はモジュールによる"
+        ]
+      ],
+      "href": "/docs/catalog/parts/slide-nut-m3/",
+      "linkLabel": "部品ページを見る"
+    },
+    "frame3u--1-0": {
+      "label": "サイドフレーム 3U 左",
+      "facts": [
+        [
+          "材質",
+          "アルミPCB 1.6 mm / 左右各1枚"
+        ],
+        [
+          "元データ",
+          "cad/panels/zb-side-frame-3u/zd-side-frame-3u.kicad_pcb"
+        ]
+      ],
+      "href": "/docs/catalog/parts/side-frame-3u/",
+      "linkLabel": "部品ページを見る"
+    },
+    "pad3u--1-1": {
+      "label": "パッド 3U 左",
+      "facts": [
+        [
+          "材質",
+          "アルミPCB 1.6 mm"
+        ],
+        [
+          "元データ",
+          "cad/panels/zb-side-frame-pad-3u/3u-padder.kicad_pcb"
+        ]
+      ],
+      "href": "/docs/catalog/parts/pad-3u/",
+      "linkLabel": "部品ページを見る"
+    },
+    "frame3u-1-0": {
+      "label": "サイドフレーム 3U 右",
+      "facts": [
+        [
+          "材質",
+          "アルミPCB 1.6 mm / 左右各1枚"
+        ],
+        [
+          "元データ",
+          "cad/panels/zb-side-frame-3u/zd-side-frame-3u.kicad_pcb"
+        ]
+      ],
+      "href": "/docs/catalog/parts/side-frame-3u/",
+      "linkLabel": "部品ページを見る"
+    },
+    "pad3u-1-1": {
+      "label": "パッド 3U 右",
+      "facts": [
+        [
+          "材質",
+          "アルミPCB 1.6 mm"
+        ],
+        [
+          "元データ",
+          "cad/panels/zb-side-frame-pad-3u/3u-padder.kicad_pcb"
+        ]
+      ],
+      "href": "/docs/catalog/parts/pad-3u/",
+      "linkLabel": "部品ページを見る"
+    }
+  },
+  "scenes": [
+    {
+      "id": "assembled",
+      "label": "組立",
+      "view": "iso",
+      "explode": 0
+    },
+    {
+      "id": "exploded",
+      "label": "分解",
+      "view": "iso",
+      "explode": 1
+    }
+  ]
+}

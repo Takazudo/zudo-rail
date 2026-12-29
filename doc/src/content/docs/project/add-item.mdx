@@ -39,15 +39,18 @@ sidebar_position: 4
 
 ## 3Dモデルを用意する
 
-`doc/public/models/` に `<id>.glb` と `<id>.stage.json` を置き、両方を `circuit/publication/assets.json` に登録します。形状を拡大縮小したり、ずれを隠すために変形したりしません。
+部品は `tools/build-models/items.mjs` に、カタログと同じ `id` で追加します。商品は `assembly.ts` から自動で対象になります。
+
+`pnpm models` が、`doc/public/models/` に `<id>.glb` と `<id>.stage.json` を書き出し、`circuit/publication/assets.json` にも登録します。形状を拡大縮小したり、ずれを隠すために変形したりしません。
 
 ## 生成と確認
 
 ```sh
+pnpm models
 pnpm catalog:build
 pnpm check
 pnpm test
 pnpm build && pnpm check:site
 ```
 
-`pnpm check` は、生成したページと元データの差も検査します。推定値、表示用近似、未検証の事項は、`notes` に必ず書いてください。
+`pnpm check` は、生成した3Dモデル、ページと元データの差も検査します。推定値、表示用近似、未検証の事項は、`notes` に必ず書いてください。

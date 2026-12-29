@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "title": "ナイロンバー 40HP",
+  "background": "slate",
+  "sources": [
+    {
+      "id": "model",
+      "url": "bar-40.glb"
+    }
+  ],
+  "layers": [
+    {
+      "id": "part",
+      "label": "ナイロンバー 40HP",
+      "match": "*"
+    }
+  ],
+  "parts": {
+    "bar-40": {
+      "label": "ナイロンバー 40HP",
+      "facts": [
+        [
+          "材質",
+          "黒 / JLC3DP ナイロン（本体樹脂とは別）"
+        ],
+        [
+          "元データ",
+          "cad/rails/bar-40hp.stl"
+        ],
+        [
+          "座り位置",
+          "溝寸法からの推定（実機未検証）"
+        ]
+      ]
+    }
+  }
+}

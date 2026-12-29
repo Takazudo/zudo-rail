@@ -2,6 +2,7 @@
 // contours and preview/src/assembly.ts. `--check` fails on drift.
 import assert from "node:assert/strict";
 import {
+  existsSync,
   mkdirSync,
   readFileSync,
   readdirSync,
@@ -370,6 +371,12 @@ const existing = ["parts", "products"].flatMap((dir) => {
   mkdirSync(new URL(dir, pages), { recursive: true });
   return readdirSync(new URL(dir, pages)).map((file) => `${dir}/${file}`);
 });
+for (const { id } of [...items.parts, ...products])
+  for (const file of [`${id}.glb`, `${id}.stage.json`])
+    assert(
+      existsSync(new URL(`doc/public/models/${file}`, root)),
+      `${file} is missing; run pnpm models`,
+    );
 const stale = existing.filter((file) => !output.has(file));
 
 if (process.argv.includes("--check")) {

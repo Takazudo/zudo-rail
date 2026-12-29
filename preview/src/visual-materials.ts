@@ -1,7 +1,50 @@
 import * as THREE from "three";
 import type { Part } from "./assembly";
 
+export const bodyColors = { WH: 0xf8f6ee, BK: 0x282c31 };
 export const insertColors = { bar: 0x202124, nut: 0xc4c8cc };
+export const panelColors = { silver: 0xc4c8cc, black: 0x202124 };
+export type PanelContour = { outer: number[][]; holes: number[][][] };
+
+/** One material, or silver then black for panels (see assignPanelSurfaces). */
+export function createPartMaterials(
+  category: Part["category"],
+  bodyColor: keyof typeof bodyColors,
+) {
+  const material = new THREE.MeshStandardMaterial({
+    color:
+      category === "body"
+        ? bodyColors[bodyColor]
+        : category === "panel"
+          ? panelColors.silver
+          : insertColors[category],
+    roughness: category === "panel" ? 0.5 : 0.7,
+    metalness: category === "panel" || category === "nut" ? 0.65 : 0,
+  });
+  return category === "panel"
+    ? [
+        material,
+        new THREE.MeshStandardMaterial({
+          color: panelColors.black,
+          roughness: 0.7,
+        }),
+      ]
+    : [material];
+}
+export function createPanelGeometry(contour: PanelContour, part: Part) {
+  const points = (ring: number[][]) =>
+    ring.map(([x, y]) => new THREE.Vector2(x, y));
+  const shape = new THREE.Shape(points(contour.outer));
+  for (const hole of contour.holes)
+    shape.holes.push(new THREE.Path(points(hole)));
+  const geometry = new THREE.ExtrudeGeometry(shape, {
+    depth: 1.6,
+    bevelEnabled: false,
+    curveSegments: 1,
+  });
+  assignPanelSurfaces(geometry, part);
+  return geometry;
+}
 // Display approximation only. Local X across slot, Y along rail, Z toward front.
 export function createNutGeometry() {
   const shape = new THREE.Shape();

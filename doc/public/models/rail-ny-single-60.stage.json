@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "title": "ナイロンバーレール single 60HP",
+  "background": "slate",
+  "sources": [
+    {
+      "id": "model",
+      "url": "rail-ny-single-60.glb"
+    }
+  ],
+  "layers": [
+    {
+      "id": "part",
+      "label": "ナイロンバーレール single 60HP",
+      "match": "*"
+    }
+  ],
+  "parts": {
+    "rail-ny-single-60": {
+      "label": "ナイロンバーレール single 60HP",
+      "facts": [
+        [
+          "材質",
+          "9000HE Resin / 白"
+        ],
+        [
+          "元データ",
+          "cad/rails/nylon-single-v3-60hp.stl"
+        ]
+      ]
+    }
+  }
+}

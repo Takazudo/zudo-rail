@@ -1,0 +1,38 @@
+---
+title: 組立プレビュー
+description: 8構成を切り替えて表示するアプリの起動方法と、他のページへ組み込むときの境界。
+sidebar_position: 3
+---
+
+`preview/` は、高さ、幅、固定方式を選んで組立を3D表示するアプリです。レール・パネルは実形状、NUナットは表示用近似形状です。
+
+## 起動
+
+```sh
+pnpm install --frozen-lockfile
+pnpm preview:dev
+```
+
+表示URLは `http://localhost:5173` です。公開デプロイは設定していません。
+
+ブラウザテストは、初回だけ `pnpm --dir preview exec playwright install chromium` を実行してから `pnpm test:browser` で起動します。全8構成の実描画、カメラ操作、読込失敗からの復帰、非同期切替、破棄を検証します。
+
+## 選択の扱い
+
+初期値は `RAIL-3U-NY-WH-40` です。方式を切り替えると本体色も同時に変わります。外部からの指定には `{ height, width, style, color }` が必要です。`mountRailPreview` と `setSelection` は、逆色などの無効な指定を、表示変更や `onSelection` の呼び出し前に「未対応の構成です」で拒否します。
+
+## 再利用境界
+
+- `preview/src/preview.ts` の `mountRailPreview(host, options)`: 日本語UI
+- `preview/src/viewer.ts` の `createRailViewer(host, options)`: Three.jsだけの描画境界
+- `preview/src/assembly.ts`: 純粋な選択、部品表、配置データ
+
+オプションは `selection`, `resolveAsset(filename)`, `onSelection(selection)`, `onError(error)` です。戻り値は `setSelection(selection)`, `snapshot()`, `dispose()` です。
+
+- `dispose()` はDOM、listener、WebGL、geometry、materialを破棄します。
+- `resolveAsset` は既定でViteのSTL URLを使います。移植先では独自URLに置換できます。
+- previewモジュールが専用スコープのCSSを読み込みます。zzmodへの実装・公開変更は行っていません。
+
+## 既知の制限
+
+ビルドは、Three.jsを含むJS約700kB（gzip約183kB）のチャンク警告を表示します。動作失敗ではありませんが、埋込み時の遅延ロードと分割は将来の改善対象です。

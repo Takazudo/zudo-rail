@@ -1,0 +1,42 @@
+---
+title: 進め方
+description: フォルダ構成、コマンド、CADと生成物の扱い。
+sidebar_position: 2
+---
+
+## フォルダ構成
+
+| 場所 | 内容 |
+| --- | --- |
+| `cad/rails/` | レール本体とバーの製造用STL。`_old/` は旧版 |
+| `cad/panels/` | サイドフレームとパッドのKiCad原本 |
+| `cad/asset-manifest.json` | 出典、SHA-256、寸法 |
+| `cad/assembly-transforms.json` | 全8構成の配置と部品数量 |
+| `preview/` | [組立プレビュー](./preview-app.mdx)（Vite） |
+| `tools/` | 資産検査、輪郭抽出、STL監査などのスクリプト |
+| `doc/` | このサイト |
+| `circuit/`, `circuit.config.ts` | zudo-circuit-doc の設定、公開許可リスト、テンプレート |
+
+## コマンド
+
+Node.js 26.15以上とpnpmを使い、リポジトリのルートで実行します。
+
+| コマンド | 内容 |
+| --- | --- |
+| `pnpm dev` | このサイトの開発サーバー |
+| `pnpm build` | サイトのビルド |
+| `pnpm check` | 記録の検証、型検査、lint、CAD資産の照合 |
+| `pnpm check:site` | ビルド後のリンク、アンカー、公開範囲の検査 |
+| `pnpm test` | 組立データの単体テスト |
+| `pnpm test:browser` | 組立プレビューのブラウザテスト |
+| `pnpm preview:dev` | 組立プレビューの開発サーバー |
+| `pnpm preview:build` / `pnpm preview:serve` | 組立プレビューのビルドと確認 |
+| `pnpm cad:transforms` | 配置データの再生成 |
+
+## 守ること
+
+- `cad/` のSTLとKiCad原本は変更しません。`pnpm check:assets` がSHA-256と形状を照合します。
+- 形状を拡大縮小したり、ずれを隠すために変形したりしません。
+- 推定値、表示用近似、未検証の事項は、その旨を書き添えます。
+- `doc/public/` に置くモデル、JSON、SVGなどは、1ファイルずつ `circuit/publication/assets.json` に登録します。
+- `/docs/components/` は電子部品の記録用に自動生成されるページです。レールやパネルは[カタログ](/docs/catalog/)で扱うため、記録は空のままにします。

@@ -19,9 +19,10 @@ pnpm preview:dev   # 組立プレビュー http://localhost:5173
 | 場所 | 内容 |
 | --- | --- |
 | `cad/` | 製造用STL、KiCad原本、出典とSHA-256 |
+| `catalog/` | カタログの文章と材質（ページの生成元） |
 | `preview/` | 構成を切り替えて見る3Dプレビュー |
 | `doc/` | ドキュメントサイト |
-| `tools/` | 検査・抽出スクリプト |
+| `tools/` | 検査・抽出・生成スクリプト |
 | `circuit/` | zudo-circuit-doc の設定とテンプレート |
 
 検査コマンドと作業のルールは[進め方](doc/src/content/docs/project/how-we-work.mdx)、商品と部品数量は[商品](doc/src/content/docs/catalog/products/index.mdx)にあります。

@@ -1,0 +1,306 @@
+{
+  "kinds": [
+    {
+      "id": "rail",
+      "name": "レール本体"
+    },
+    {
+      "id": "bar",
+      "name": "ナイロンバー"
+    },
+    {
+      "id": "nut",
+      "name": "M3スライドナット"
+    },
+    {
+      "id": "panel",
+      "name": "サイドフレーム・パッド"
+    }
+  ],
+  "parts": [
+    {
+      "id": "rail-ny-single-40",
+      "kind": "rail",
+      "name": "NY singleレール 40HP",
+      "bomName": "single レール本体",
+      "source": {
+        "mesh": "nylon-single-v3-40hp.stl"
+      },
+      "material": "9000HE Resin",
+      "color": "白",
+      "summary": "ナイロンバーを1列入れるレール本体です。3Uでは上下、7Uでは上下の端に使います。",
+      "notes": [
+        "実機での嵌合と強度は未検証です。"
+      ]
+    },
+    {
+      "id": "rail-ny-single-60",
+      "kind": "rail",
+      "name": "NY singleレール 60HP",
+      "bomName": "single レール本体",
+      "source": {
+        "mesh": "nylon-single-v3-60hp.stl"
+      },
+      "material": "9000HE Resin",
+      "color": "白",
+      "summary": "ナイロンバーを1列入れるレール本体です。3Uでは上下、7Uでは上下の端に使います。",
+      "notes": [
+        "実機での嵌合と強度は未検証です。"
+      ]
+    },
+    {
+      "id": "rail-ny-double-40",
+      "kind": "rail",
+      "name": "NY doubleレール 40HP",
+      "bomName": "double レール本体",
+      "source": {
+        "mesh": "nylon-double-v2-40hp.stl"
+      },
+      "material": "9000HE Resin",
+      "color": "白",
+      "summary": "ナイロンバーを2列入れるレール本体です。7Uの段と段の間に使います。",
+      "notes": [
+        "7Uサイドフレームの穴に対し、取付軸が片軸約0.08〜0.10 mmずれます。形状を変形して隠すことはしていません。",
+        "実機での嵌合と強度は未検証です。"
+      ]
+    },
+    {
+      "id": "rail-ny-double-60",
+      "kind": "rail",
+      "name": "NY doubleレール 60HP",
+      "bomName": "double レール本体",
+      "source": {
+        "mesh": "nylon-double-v2-60hp.stl"
+      },
+      "material": "9000HE Resin",
+      "color": "白",
+      "summary": "ナイロンバーを2列入れるレール本体です。7Uの段と段の間に使います。",
+      "notes": [
+        "7Uサイドフレームの穴に対し、取付軸が片軸約0.08〜0.10 mmずれます。形状を変形して隠すことはしていません。",
+        "実機での嵌合と強度は未検証です。"
+      ]
+    },
+    {
+      "id": "rail-nu-single-40",
+      "kind": "rail",
+      "name": "NU singleレール 40HP",
+      "bomName": "single レール本体",
+      "source": {
+        "mesh": "nuts-single-v3-40hp.stl"
+      },
+      "material": "JLC Black Resin",
+      "color": "黒",
+      "summary": "M3スライドナットを1列入れるレール本体です。3Uでは上下、7Uでは上下の端に使います。",
+      "notes": [
+        "実機での嵌合と強度は未検証です。"
+      ]
+    },
+    {
+      "id": "rail-nu-single-60",
+      "kind": "rail",
+      "name": "NU singleレール 60HP",
+      "bomName": "single レール本体",
+      "source": {
+        "mesh": "nuts-single-v3-60hp.stl"
+      },
+      "material": "JLC Black Resin",
+      "color": "黒",
+      "summary": "M3スライドナットを1列入れるレール本体です。3Uでは上下、7Uでは上下の端に使います。",
+      "notes": [
+        "実機での嵌合と強度は未検証です。"
+      ]
+    },
+    {
+      "id": "rail-nu-double-40",
+      "kind": "rail",
+      "name": "NU doubleレール 40HP",
+      "bomName": "double レール本体",
+      "source": {
+        "mesh": "nuts-double-v2-40hp.stl"
+      },
+      "material": "JLC Black Resin",
+      "color": "黒",
+      "summary": "M3スライドナットを2列入れるレール本体です。7Uの段と段の間に使います。",
+      "notes": [
+        "7Uサイドフレームの穴に対し、取付軸が片軸約0.08〜0.10 mmずれます。形状を変形して隠すことはしていません。",
+        "実機での嵌合と強度は未検証です。"
+      ]
+    },
+    {
+      "id": "rail-nu-double-60",
+      "kind": "rail",
+      "name": "NU doubleレール 60HP",
+      "bomName": "double レール本体",
+      "source": {
+        "mesh": "nuts-double-v2-60hp.stl"
+      },
+      "material": "JLC Black Resin",
+      "color": "黒",
+      "summary": "M3スライドナットを2列入れるレール本体です。7Uの段と段の間に使います。",
+      "notes": [
+        "7Uサイドフレームの穴に対し、取付軸が片軸約0.08〜0.10 mmずれます。形状を変形して隠すことはしていません。",
+        "実機での嵌合と強度は未検証です。"
+      ]
+    },
+    {
+      "id": "bar-30",
+      "kind": "bar",
+      "name": "ナイロンバー 30HP",
+      "bomName": "ナイロンバー",
+      "source": {
+        "mesh": "bar-30hp.stl"
+      },
+      "material": "JLC3DP ナイロン",
+      "color": "黒",
+      "summary": "30HP長のナイロンバーで、約5.08 mm間隔で30個の貫通穴があります。STLだけがあり、現在の8商品には使いません。",
+      "notes": [
+        "実機での嵌合と強度は未検証です。"
+      ]
+    },
+    {
+      "id": "bar-40",
+      "kind": "bar",
+      "name": "ナイロンバー 40HP",
+      "bomName": "ナイロンバー",
+      "source": {
+        "mesh": "bar-40hp.stl"
+      },
+      "material": "JLC3DP ナイロン",
+      "color": "黒",
+      "summary": "NYレールの溝に入れるバーです。約5.08 mm間隔で40個の貫通穴があります。singleには1本、doubleには2本入れます。",
+      "notes": [
+        "レール内の座り位置は、溝の実寸からの推定です。",
+        "実機での嵌合と強度は未検証です。"
+      ]
+    },
+    {
+      "id": "bar-60",
+      "kind": "bar",
+      "name": "ナイロンバー 60HP",
+      "bomName": "ナイロンバー",
+      "source": {
+        "mesh": "bar-60hp.stl"
+      },
+      "material": "JLC3DP ナイロン",
+      "color": "黒",
+      "summary": "NYレールの溝に入れるバーです。約5.08 mm間隔で60個の貫通穴があります。singleには1本、doubleには2本入れます。",
+      "notes": [
+        "レール内の座り位置は、溝の実寸からの推定です。",
+        "実機での嵌合と強度は未検証です。"
+      ]
+    },
+    {
+      "id": "slide-nut-m3",
+      "kind": "nut",
+      "name": "M3スライドナット",
+      "bomName": "スライドナット",
+      "source": {
+        "approximation": "nut"
+      },
+      "material": "M3 炭素鋼",
+      "color": "銀色",
+      "summary": "NUレールの溝に入れる市販のM3ナットです。1列につきHP数と同じ個数を使います。",
+      "notes": [
+        "3D表示は、商品写真と溝の寸法から作った表示用近似です。メーカー寸法でも製造CADでもありません。ねじ山とローレットは省略しています。",
+        "組立図では1HP間隔で並べています。実際の固定位置はモジュールによって変わります。",
+        "購入したナットと溝の適合は未検証です。"
+      ]
+    },
+    {
+      "id": "side-frame-3u",
+      "kind": "panel",
+      "name": "3Uサイドフレーム",
+      "bomName": "3U side frame",
+      "source": {
+        "panel": "frame3u"
+      },
+      "material": "アルミPCB 1.6 mm",
+      "color": "外側は黒、内側と切断面は銀",
+      "summary": "3U商品の左右の外側に付ける板です。左右各1枚を使います。",
+      "notes": [
+        "実機での嵌合と強度は未検証です。"
+      ]
+    },
+    {
+      "id": "side-frame-7u",
+      "kind": "panel",
+      "name": "7Uサイドフレーム",
+      "bomName": "7U side frame",
+      "source": {
+        "panel": "frame7u"
+      },
+      "material": "アルミPCB 1.6 mm",
+      "color": "外側は黒、内側と切断面は銀",
+      "summary": "7U商品の左右の外側に付ける、連続した1枚の板です。左右各1枚を使います。",
+      "notes": [
+        "doubleレールの取付軸とは、片軸約0.08〜0.10 mmずれます。",
+        "実機での嵌合と強度は未検証です。"
+      ]
+    },
+    {
+      "id": "pad-3u",
+      "kind": "panel",
+      "name": "3Uパッド",
+      "bomName": "3U pad",
+      "source": {
+        "panel": "pad3u"
+      },
+      "material": "アルミPCB 1.6 mm",
+      "color": "内側は黒、切断面は銀、隠れた裏面は銀と仮定",
+      "summary": "レールの端とサイドフレームの間に挟む板です。3U商品は左右各1枚、7U商品は左右各2枚を使います。",
+      "notes": [
+        "隠れた裏面の色は写真で確認できず、表示上の仮定です。",
+        "実機での嵌合と強度は未検証です。"
+      ]
+    },
+    {
+      "id": "pad-1u",
+      "kind": "panel",
+      "name": "1Uパッド",
+      "bomName": "1U pad",
+      "source": {
+        "panel": "casePad1u"
+      },
+      "material": "アルミPCB 1.6 mm",
+      "color": "内側は黒、切断面は銀、隠れた裏面は銀と仮定",
+      "summary": "7U商品の1U段で、レールの端とサイドフレームの間に挟む板です。中央に四角い開口があり、左右各1枚を使います。",
+      "notes": [
+        "概算原価用の `zb-side-frame-1u` は別形状で、部品には使いません。",
+        "隠れた裏面の色は写真で確認できず、表示上の仮定です。",
+        "実機での嵌合と強度は未検証です。"
+      ]
+    }
+  ],
+  "products": {
+    "heights": {
+      "3U": "singleレール2本による1段の構成です。",
+      "7U": "singleレール2本とdoubleレール2本による、3U＋3U＋1Uの3段の構成です。"
+    },
+    "styles": {
+      "NY": {
+        "color": "本体は白、バーは黒",
+        "summary": "黒のナイロンバーを白の本体に入れます。",
+        "notes": [
+          "ナイロンバーの座り位置は、溝の実寸からの推定です。"
+        ]
+      },
+      "NU": {
+        "color": "本体は黒、ナットは銀色",
+        "summary": "銀色のM3スライドナットを黒の本体に入れます。",
+        "notes": [
+          "ナットは商品写真と溝の寸法から作った表示用近似です。1HP間隔の並びは例示で、実際の固定位置はモジュールによって変わります。"
+        ]
+      }
+    },
+    "heightNotes": {
+      "3U": [],
+      "7U": [
+        "doubleレールの取付軸は、サイドフレームの穴から片軸約0.08〜0.10 mmずれます。"
+      ]
+    },
+    "notes": [
+      "実機での嵌合と強度は未検証です。",
+      "レールユニットのみです。外箱、モジュール、端部の締結ねじは部品表に含みません。"
+    ]
+  }
+}

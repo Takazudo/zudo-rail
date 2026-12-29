@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "title": "パッド 3U",
+  "background": "slate",
+  "sources": [
+    {
+      "id": "model",
+      "url": "pad-3u.glb"
+    }
+  ],
+  "layers": [
+    {
+      "id": "part",
+      "label": "パッド 3U",
+      "match": "*"
+    }
+  ],
+  "parts": {
+    "pad-3u": {
+      "label": "パッド 3U",
+      "facts": [
+        [
+          "材質",
+          "アルミPCB 1.6 mm"
+        ],
+        [
+          "元データ",
+          "cad/panels/zb-side-frame-pad-3u/3u-padder.kicad_pcb"
+        ]
+      ]
+    }
+  }
+}

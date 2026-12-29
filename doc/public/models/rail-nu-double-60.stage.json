@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "title": "金属ナットレール double 60HP",
+  "background": "slate",
+  "sources": [
+    {
+      "id": "model",
+      "url": "rail-nu-double-60.glb"
+    }
+  ],
+  "layers": [
+    {
+      "id": "part",
+      "label": "金属ナットレール double 60HP",
+      "match": "*"
+    }
+  ],
+  "parts": {
+    "rail-nu-double-60": {
+      "label": "金属ナットレール double 60HP",
+      "facts": [
+        [
+          "材質",
+          "JLC Black Resin / 黒"
+        ],
+        [
+          "元データ",
+          "cad/rails/nuts-double-v2-60hp.stl"
+        ],
+        [
+          "7Uの取付軸",
+          "パネル穴から片軸約0.08〜0.10 mmずれる（未補正）"
+        ]
+      ]
+    }
+  }
+}

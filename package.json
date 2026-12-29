@@ -10,8 +10,9 @@
   "scripts": {
     "dev": "pnpm --dir doc dev",
     "build": "zudo-circuit-doc models && zudo-circuit-doc generate && pnpm --dir doc build",
-    "check": "zudo-circuit-doc check && pnpm --dir doc check && pnpm --dir preview typecheck && pnpm --dir preview lint && pnpm check:assets",
+    "check": "zudo-circuit-doc check && pnpm --dir doc check && pnpm --dir preview typecheck && pnpm --dir preview lint && pnpm check:assets && pnpm check:models",
     "check:assets": "node tools/check-assets.mjs && python3 tools/audit-stl.py --check",
+    "check:models": "node tools/build-models.mjs --check",
     "check:site": "zudo-circuit-doc check-built && zudo-circuit-doc scan && pnpm --dir doc check:links -- --strict-anchors --strict-broken",
     "test": "pnpm --dir preview test",
     "test:browser": "pnpm --dir preview test:browser",
@@ -20,11 +21,14 @@
     "preview:serve": "pnpm --dir preview serve",
     "format": "pnpm --dir preview format",
     "cad:transforms": "node tools/record-transforms.mjs && pnpm --dir preview exec prettier --write ../cad/assembly-transforms.json",
+    "models": "node tools/build-models.mjs",
     "circuit:check": "zudo-circuit-doc validate",
     "circuit:generate": "zudo-circuit-doc generate",
     "circuit:doctor": "zudo-circuit-doc doctor"
   },
   "devDependencies": {
-    "@takazudo/zudo-circuit-doc": "0.7.1"
+    "@takazudo/zudo-circuit-doc": "0.7.1",
+    "@takazudo/zudo-model-stage": "0.2.0",
+    "three": "0.186.1"
   }
 }

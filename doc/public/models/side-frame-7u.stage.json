@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "title": "サイドフレーム 7U",
+  "background": "slate",
+  "sources": [
+    {
+      "id": "model",
+      "url": "side-frame-7u.glb"
+    }
+  ],
+  "layers": [
+    {
+      "id": "part",
+      "label": "サイドフレーム 7U",
+      "match": "*"
+    }
+  ],
+  "parts": {
+    "side-frame-7u": {
+      "label": "サイドフレーム 7U",
+      "facts": [
+        [
+          "材質",
+          "アルミPCB 1.6 mm / 左右各1枚"
+        ],
+        [
+          "元データ",
+          "cad/panels/zb-side-frame-7u/zd-side-frame-7u.kicad_pcb"
+        ]
+      ]
+    }
+  }
+}

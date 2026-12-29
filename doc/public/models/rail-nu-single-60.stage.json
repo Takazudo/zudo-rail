@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "title": "金属ナットレール single 60HP",
+  "background": "slate",
+  "sources": [
+    {
+      "id": "model",
+      "url": "rail-nu-single-60.glb"
+    }
+  ],
+  "layers": [
+    {
+      "id": "part",
+      "label": "金属ナットレール single 60HP",
+      "match": "*"
+    }
+  ],
+  "parts": {
+    "rail-nu-single-60": {
+      "label": "金属ナットレール single 60HP",
+      "facts": [
+        [
+          "材質",
+          "JLC Black Resin / 黒"
+        ],
+        [
+          "元データ",
+          "cad/rails/nuts-single-v3-60hp.stl"
+        ]
+      ]
+    }
+  }
+}

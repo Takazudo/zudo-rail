@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "title": "ナイロンバー 30HP",
+  "background": "slate",
+  "sources": [
+    {
+      "id": "model",
+      "url": "bar-30.glb"
+    }
+  ],
+  "layers": [
+    {
+      "id": "part",
+      "label": "ナイロンバー 30HP",
+      "match": "*"
+    }
+  ],
+  "parts": {
+    "bar-30": {
+      "label": "ナイロンバー 30HP",
+      "facts": [
+        [
+          "材質",
+          "黒 / JLC3DP ナイロン（本体樹脂とは別）"
+        ],
+        [
+          "元データ",
+          "cad/rails/bar-30hp.stl"
+        ],
+        [
+          "使う商品",
+          "なし"
+        ]
+      ]
+    }
+  }
+}

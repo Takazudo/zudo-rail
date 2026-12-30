@@ -1,12 +1,38 @@
 import { describe, expect, it } from "vitest";
-import { assembly, bom, productId, selections } from "../src/assembly";
+import {
+  assembly,
+  bom,
+  productId,
+  selections,
+  validateSelection,
+  type Selection,
+} from "../src/assembly";
 import { Matrix4, Vector3 } from "three";
-describe("16 selections", () => {
-  it("has 16 distinct product IDs", () =>
-    expect(new Set(selections.map(productId)).size).toBe(16));
+import transforms from "../docs/assembly-transforms.json";
+describe("fixed color selections", () => {
+  it("keeps exactly eight documented assemblies", () => {
+    expect(selections).toHaveLength(8);
+    expect(new Set(selections.map(productId)).size).toBe(8);
+    expect(Object.keys(transforms.variants)).toEqual(selections.map(productId));
+  });
   for (const s of selections)
     it(productId(s), () => {
+      expect(s.color).toBe(s.style === "NY" ? "WH" : "BK");
+      const invalid: Selection = {
+        ...s,
+        color: s.style === "NY" ? "BK" : "WH",
+      };
+      for (const check of [validateSelection, bom, assembly])
+        expect(() => check(invalid)).toThrow("未対応の構成です");
       const items = bom(s);
+      expect(transforms.variants).toHaveProperty(
+        productId(s),
+        expect.objectContaining({
+          selection: s,
+          bom: items,
+          parts: JSON.parse(JSON.stringify(assembly(s))),
+        }),
+      );
       const rows = s.height === "3U" ? 2 : 6;
       expect(
         items.find(
@@ -87,4 +113,27 @@ describe("16 selections", () => {
         expect(point.z).toBeCloseTo(is7 ? -14.9950205 : -15.0303175, 5);
       }
     });
+});
+
+it("does not trust edits to the exported catalog or its entries", () => {
+  const original = selections.map((s) => ({ ...s }));
+  try {
+    selections[0].color = "BK";
+    selections.splice(1, selections.length - 1, {
+      ...original[1],
+      color: "WH",
+    });
+    for (const s of original) {
+      const inverse: Selection = {
+        ...s,
+        color: s.style === "NY" ? "BK" : "WH",
+      };
+      for (const check of [validateSelection, bom, assembly]) {
+        expect(() => check(inverse)).toThrow("未対応の構成です");
+        expect(() => check(s)).not.toThrow();
+      }
+    }
+  } finally {
+    selections.splice(0, selections.length, ...original);
+  }
 });

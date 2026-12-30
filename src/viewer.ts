@@ -110,14 +110,25 @@ export function createRailViewer(host: HTMLElement, options: ViewerOptions) {
       o.visible = visible[p.category];
     });
   }
+  function reportError(reason: unknown) {
+    options.onError?.(
+      reason instanceof Error ? reason : new Error(String(reason)),
+    );
+  }
   async function setSelection(selection: Selection) {
+    let parts: Part[];
+    try {
+      parts = assembly(selection);
+    } catch (reason) {
+      if (!disposed) reportError(reason);
+      return;
+    }
     const request = ++version;
     scene.remove(group);
     disposeGroup(group);
     group = new THREE.Group();
     scene.add(group);
     try {
-      const parts = assembly(selection);
       const names = [
         ...new Set(parts.flatMap((p) => (p.asset ? [p.asset] : []))),
       ];
@@ -197,10 +208,7 @@ export function createRailViewer(host: HTMLElement, options: ViewerOptions) {
         parts.reduce((sum, p) => sum + (p.instances?.length ?? 1), 0),
       );
     } catch (reason) {
-      if (!disposed && request === version)
-        options.onError?.(
-          reason instanceof Error ? reason : new Error(String(reason)),
-        );
+      if (!disposed && request === version) reportError(reason);
     }
   }
   return {

@@ -9,7 +9,14 @@
     <div id="fixture"></div>
     <script type="module">
       import { mountRailPreview } from "/src/preview.ts";
-      window.rail = mountRailPreview(document.querySelector("#fixture"));
+      import { initialSelection, selections } from "/src/assembly.ts";
+      window.initialSelection = initialSelection;
+      window.catalog = selections;
+      window.mountPreview = mountRailPreview;
+      window.changes = [];
+      window.rail = mountRailPreview(document.querySelector("#fixture"), {
+        onSelection: (s) => window.changes.push(s),
+      });
     </script>
   </body>
 </html>

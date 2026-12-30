@@ -15,27 +15,41 @@ export type Part = {
   matrix: number[];
   explode: [number, number, number];
 };
+export const railStyles = {
+  NY: { color: "WH", name: "ナイロンバーレール", insert: "黒のナイロンバー" },
+  NU: { color: "BK", name: "金属ナットレール", insert: "銀色のM3ナット" },
+} as const;
+
 export const initialSelection: Selection = {
   height: "3U",
   width: 40,
   style: "NY",
-  color: "WH",
+  color: railStyles.NY.color,
 };
-export const selections: Selection[] = (["3U", "7U"] as const).flatMap(
+const supportedSelections: Selection[] = (["3U", "7U"] as const).flatMap(
   (height) =>
     ([40, 60] as const).flatMap((width) =>
-      (["NY", "NU"] as const).flatMap((style) =>
-        (["WH", "BK"] as const).map((color) => ({
-          height,
-          width,
-          style,
-          color,
-        })),
-      ),
+      (["NY", "NU"] as const).map((style) => ({
+        height,
+        width,
+        style,
+        color: railStyles[style].color,
+      })),
     ),
 );
+// Keep the public catalog mutable without sharing entries with validation.
+export const selections = supportedSelections.map((s) => ({ ...s }));
+
 export function validateSelection(s: Selection) {
-  if (!selections.some((x) => productId(x) === productId(s)))
+  if (
+    !supportedSelections.some(
+      (x) =>
+        x.height === s?.height &&
+        x.width === s.width &&
+        x.style === s.style &&
+        x.color === s.color,
+    )
+  )
     throw new Error("未対応の構成です");
 }
 export const productId = (s: Selection) =>
@@ -43,6 +57,7 @@ export const productId = (s: Selection) =>
 export const bodyMaterial = (s: Selection) =>
   s.color === "WH" ? "9000HE Resin / 白" : "JLC Black Resin / 黒";
 export function bom(s: Selection) {
+  validateSelection(s);
   const rows = s.height === "3U" ? 2 : 6;
   return [
     { name: "single レール本体", count: 2, material: bodyMaterial(s) },

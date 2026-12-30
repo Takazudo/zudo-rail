@@ -16,3 +16,8 @@
 :root {
   /* e.g. --color-accent: oklch(0.6 0.2 250); */
 }
+
+/* Product IDs contain hyphens; keep them on one line and let wide tables scroll. */
+td a[href^="/docs/catalog/products/"] {
+  white-space: nowrap;
+}

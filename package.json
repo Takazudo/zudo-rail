@@ -10,8 +10,9 @@
   "scripts": {
     "dev": "pnpm --dir doc dev",
     "build": "zudo-circuit-doc models && zudo-circuit-doc generate && pnpm --dir doc build",
-    "check": "zudo-circuit-doc check && pnpm --dir doc check && pnpm --dir preview typecheck && pnpm --dir preview lint && pnpm check:assets && pnpm check:models",
+    "check": "zudo-circuit-doc check && pnpm --dir doc check && pnpm --dir preview typecheck && pnpm --dir preview lint && pnpm check:assets && pnpm check:catalog && pnpm check:models",
     "check:assets": "node tools/check-assets.mjs && python3 tools/audit-stl.py --check",
+    "check:catalog": "node tools/build-catalog.mjs --check",
     "check:models": "node tools/build-models.mjs --check",
     "check:site": "zudo-circuit-doc check-built && zudo-circuit-doc scan && pnpm --dir doc check:links -- --strict-anchors --strict-broken",
     "test": "pnpm --dir preview test",
@@ -20,6 +21,7 @@
     "preview:build": "pnpm --dir preview build",
     "preview:serve": "pnpm --dir preview serve",
     "format": "pnpm --dir preview format",
+    "catalog:build": "node tools/build-catalog.mjs",
     "cad:transforms": "node tools/record-transforms.mjs && pnpm --dir preview exec prettier --write ../cad/assembly-transforms.json",
     "models": "node tools/build-models.mjs",
     "circuit:check": "zudo-circuit-doc validate",

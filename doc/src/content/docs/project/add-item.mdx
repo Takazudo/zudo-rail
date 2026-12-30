@@ -1,0 +1,56 @@
+---
+title: 部品・商品を追加する
+description: カタログに部品や商品を追加するときに変更するファイルと、確認の手順。
+sidebar_position: 4
+---
+
+カタログの個別ページと一覧は生成物です。MDXを直接編集せず、元データを変更して生成し直します。
+
+## 情報の置き場所
+
+| 情報 | 元データ |
+| --- | --- |
+| 名前、説明、材質、色、注意書き | `catalog/items.json` |
+| レール本体とバーの寸法 | `cad/asset-manifest.json` |
+| サイドフレームとパッドの寸法 | `preview/src/panel-contours.json`（KiCad原本から抽出） |
+| 商品の種類、部品数量、配置 | `preview/src/assembly.ts` |
+
+`catalog/items.json` に数量や寸法は書きません。生成時に、部品表と配置データの数量が違えばエラーになります。
+
+## 部品を追加する
+
+1. 元データを `cad/rails/` または `cad/panels/` に置きます。既存のファイルは変更しません。
+2. STLは `cad/asset-manifest.json` にSHA-256、三角形数、外形などの監査値を記録します。KiCadの板は `tools/extract-panels.py` に追加し、輪郭を抽出し直します。
+3. `catalog/items.json` の `parts` に項目を追加します。`id` は小文字のkebab-caseで、ページのURLと3Dモデルのファイル名になります。レール本体の `id` は `-40` のように幅で終わらせます。
+4. `source` には `mesh`（STLのファイル名）、`panel`（輪郭のキー）のどちらかを指定します。
+5. `bomName` は、`assembly.ts` の `bom()` が返す部品名と同じにします。
+6. [3Dモデルを用意](#3dモデルを用意する)し、[生成と確認](#生成と確認)へ進みます。
+
+どの商品にも使わない部品は、その旨を `summary` に書きます。
+
+## 商品を追加する
+
+1. `preview/src/assembly.ts` の選択肢、`bom()`、`assembly()` を変更します。
+2. `pnpm cad:transforms` で配置データを再生成します。
+3. 新しい高さや固定方式を加えた場合は、`catalog/items.json` の `products` に説明を追加します。
+4. 3Dモデルを用意し、生成と確認へ進みます。
+
+商品IDは `RAIL-高さ-固定方式-色-幅` です。ページと3Dモデルのファイル名には小文字を使います。
+
+## 3Dモデルを用意する
+
+部品は `tools/build-models/items.mjs` に、カタログと同じ `id` で追加します。商品は `assembly.ts` から自動で対象になります。
+
+`pnpm models` が、`doc/public/models/` に `<id>.glb` と `<id>.stage.json` を書き出し、`circuit/publication/assets.json` にも登録します。形状を拡大縮小したり、ずれを隠すために変形したりしません。
+
+## 生成と確認
+
+```sh
+pnpm models
+pnpm catalog:build
+pnpm check
+pnpm test
+pnpm build && pnpm check:site
+```
+
+`pnpm check` は、生成した3Dモデル、ページと元データの差も検査します。推定値、表示用近似、未検証の事項は、`notes` に必ず書いてください。

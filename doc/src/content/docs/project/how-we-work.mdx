@@ -28,6 +28,7 @@ Node.js 26.15以上とpnpmを使い、リポジトリのルートで実行しま
 | `pnpm build` | サイトのビルド |
 | `pnpm check` | 記録の検証、型検査、lint、CAD資産、3Dモデル、カタログの照合 |
 | `pnpm check:site` | ビルド後のリンク、アンカー、公開範囲の検査 |
+| `pnpm check:docs-deploy` | 公開用ファイルの検査（ビルド後、認証情報なしで実行できる） |
 | `pnpm test` | 組立データの単体テスト |
 | `pnpm test:browser` | 組立プレビューのブラウザテスト |
 | `pnpm preview:dev` | 組立プレビューの開発サーバー |
@@ -35,6 +36,15 @@ Node.js 26.15以上とpnpmを使い、リポジトリのルートで実行しま
 | `pnpm models` | 3Dモデルと表示定義の再生成。公開許可リストの登録も更新 |
 | `pnpm catalog:build` | カタログの部品・商品ページの再生成 |
 | `pnpm cad:transforms` | 配置データの再生成 |
+
+## 公開
+
+`main` へのマージで、GitHub Actionsの `deploy.yml` がこのサイトをビルドし、`https://zudo-rail.zudolab.dev/` に公開します。配信はCloudflare Workersの静的アセットで、Worker名は `zudo-rail-docs` です。設定は `tools/cf-docs/` にあります。
+
+- リポジトリのActions secretsに `CLOUDFLARE_ACCOUNT_ID` と `CLOUDFLARE_API_TOKEN` が必要です。未設定なら公開ジョブは失敗します。
+- マージコミットのメッセージに `[skip deploy]` を入れると、公開だけを省きます。
+- `noindex` を有効にしています。検索結果に出さないための設定で、アクセス制限ではありません。
+- 組立プレビュー（`preview/`）は公開しません。
 
 ## 守ること
 

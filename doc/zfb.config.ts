@@ -11,6 +11,9 @@ const site = zudoDoc({
   // in the package are root-absolute) — this already is the default, kept
   // explicit so it is never accidentally changed.
   base: "/",
+  siteUrl: "https://zudo-rail.zudolab.dev",
+  // Unlisted, not private: the pages stay out of search results while the kits are WIP.
+  noindex: true,
   defaultLocale: "ja",
   // Graphite is zudo-doc's default look; the allowlist keeps the other packs out of the build.
   themePack: "graphite",

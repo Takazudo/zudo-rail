@@ -15,6 +15,8 @@
     "check:catalog": "node tools/build-catalog.mjs --check",
     "check:models": "node tools/build-models.mjs --check",
     "check:site": "zudo-circuit-doc check-built && zudo-circuit-doc scan && pnpm --dir doc check:links -- --strict-anchors --strict-broken",
+    "deploy:docs": "pnpm --dir tools/cf-docs exec cf deploy ../../doc/dist --no-provision",
+    "check:docs-deploy": "pnpm deploy:docs --dry-run && node tools/cf-docs/verify-doc-assets.mjs",
     "test": "pnpm --dir preview test",
     "test:browser": "pnpm --dir preview test:browser",
     "preview:dev": "pnpm --dir preview dev",

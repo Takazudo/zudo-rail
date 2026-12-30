@@ -26,6 +26,9 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       - run: pnpm check:site
+      - run: pnpm --dir tools/cf-docs install --frozen-lockfile
+      - name: Verify deployment assets without credentials
+        run: pnpm check:docs-deploy
       - run: pnpm preview:build
       - run: pnpm --dir preview exec playwright install --with-deps chromium
       - run: pnpm test:browser

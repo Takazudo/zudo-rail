@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { fileURLToPath } from "node:url";
 import { selections, productId, type Selection } from "../../src/assembly";
 for (const s of selections)
   test(`${productId(s)} renders with correct part counts`, async ({ page }) => {
@@ -448,4 +449,37 @@ test("invalid exported defaults fail before mounting or subscribing", async ({
   await expect(page.locator(".product-id")).toHaveText("RAIL-3U-NU-BK-40");
   await page.evaluate(() => window.rail.dispose());
   await expect(page.locator("#fixture")).toBeEmpty();
+});
+
+// Vite serves files outside its root under /@fs/.
+const railsUrl = `/@fs${fileURLToPath(new URL("../../../cad/rails", import.meta.url))}`;
+
+test("standalone viewer reports an unsupported selection and keeps its model", async ({
+  page,
+}) => {
+  const uncaught: string[] = [];
+  page.on("pageerror", (e) => uncaught.push(e.message));
+  await page.goto("/tests/browser/fixture.html");
+  const result = await page.evaluate(async (railsUrl) => {
+    const { createRailViewer } = await import("/src/viewer.ts" as string);
+    const host = document.body.appendChild(document.createElement("div"));
+    const errors: string[] = [];
+    const viewer = createRailViewer(host, {
+      resolveAsset: (name: string) => `${railsUrl}/${name}`,
+      onError: (e: Error) => errors.push(e.message),
+    });
+    await viewer.setSelection(window.catalog[0]);
+    const before = JSON.stringify(viewer.snapshot().items);
+    await viewer.setSelection({ ...window.catalog[0], color: "BK" });
+    const after = JSON.stringify(viewer.snapshot().items);
+    viewer.dispose();
+    host.remove();
+    return { errors, loaded: before !== "[]", unchanged: before === after };
+  }, railsUrl);
+  expect(result).toEqual({
+    errors: ["未対応の構成です"],
+    loaded: true,
+    unchanged: true,
+  });
+  expect(uncaught).toEqual([]);
 });

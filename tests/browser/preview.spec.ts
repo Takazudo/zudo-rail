@@ -449,3 +449,33 @@ test("invalid exported defaults fail before mounting or subscribing", async ({
   await page.evaluate(() => window.rail.dispose());
   await expect(page.locator("#fixture")).toBeEmpty();
 });
+
+test("standalone viewer reports an unsupported selection and keeps its model", async ({
+  page,
+}) => {
+  const uncaught: string[] = [];
+  page.on("pageerror", (e) => uncaught.push(e.message));
+  await page.goto("/tests/browser/fixture.html");
+  const result = await page.evaluate(async () => {
+    const { createRailViewer } = await import("/src/viewer.ts" as string);
+    const host = document.body.appendChild(document.createElement("div"));
+    const errors: string[] = [];
+    const viewer = createRailViewer(host, {
+      resolveAsset: (name: string) => `/working/${name}`,
+      onError: (e: Error) => errors.push(e.message),
+    });
+    await viewer.setSelection(window.catalog[0]);
+    const before = JSON.stringify(viewer.snapshot().items);
+    await viewer.setSelection({ ...window.catalog[0], color: "BK" });
+    const after = JSON.stringify(viewer.snapshot().items);
+    viewer.dispose();
+    host.remove();
+    return { errors, loaded: before !== "[]", unchanged: before === after };
+  });
+  expect(result).toEqual({
+    errors: ["未対応の構成です"],
+    loaded: true,
+    unchanged: true,
+  });
+  expect(uncaught).toEqual([]);
+});

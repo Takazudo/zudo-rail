@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "title": "M3スライドナット（表示用近似）",
+  "background": "slate",
+  "sources": [
+    {
+      "id": "model",
+      "url": "slide-nut-m3.glb"
+    }
+  ],
+  "layers": [
+    {
+      "id": "part",
+      "label": "M3スライドナット（表示用近似）",
+      "match": "*"
+    }
+  ],
+  "parts": {
+    "slide-nut-m3": {
+      "label": "M3スライドナット（表示用近似）",
+      "facts": [
+        [
+          "材質",
+          "銀色 / M3 炭素鋼（表示形状は近似）"
+        ],
+        [
+          "形状",
+          "商品写真と溝寸法からの表示用近似。製造CADではない"
+        ]
+      ]
+    }
+  }
+}

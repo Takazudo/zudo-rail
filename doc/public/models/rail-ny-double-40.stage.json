@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "title": "ナイロンバーレール double 40HP",
+  "background": "slate",
+  "sources": [
+    {
+      "id": "model",
+      "url": "rail-ny-double-40.glb"
+    }
+  ],
+  "layers": [
+    {
+      "id": "part",
+      "label": "ナイロンバーレール double 40HP",
+      "match": "*"
+    }
+  ],
+  "parts": {
+    "rail-ny-double-40": {
+      "label": "ナイロンバーレール double 40HP",
+      "facts": [
+        [
+          "材質",
+          "9000HE Resin / 白"
+        ],
+        [
+          "元データ",
+          "cad/rails/nylon-double-v2-40hp.stl"
+        ],
+        [
+          "7Uの取付軸",
+          "パネル穴から片軸約0.08〜0.10 mmずれる（未補正）"
+        ]
+      ]
+    }
+  }
+}

@@ -2,9 +2,9 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { STLLoader } from "three/addons/loaders/STLLoader.js";
 import {
-  assignPanelSurfaces,
   createNutGeometry,
-  insertColors,
+  createPanelGeometry,
+  createPartMaterials,
 } from "./visual-materials";
 import contours from "./panel-contours.json";
 import { assembly, type Selection, type Part } from "./assembly";
@@ -147,47 +147,11 @@ export function createRailViewer(host: HTMLElement, options: ViewerOptions) {
       if (disposed || request !== version) return;
       for (const p of parts) {
         let geometry: THREE.BufferGeometry;
-        if (p.panel) {
-          const data = contours[p.panel];
-          const shape = new THREE.Shape(
-            data.outer.map(([x, y]) => new THREE.Vector2(x, y)),
-          );
-          for (const hole of data.holes)
-            shape.holes.push(
-              new THREE.Path(hole.map(([x, y]) => new THREE.Vector2(x, y))),
-            );
-          geometry = new THREE.ExtrudeGeometry(shape, {
-            depth: 1.6,
-            bevelEnabled: false,
-            curveSegments: 1,
-          });
-          assignPanelSurfaces(geometry, p);
-        } else if (p.instances) geometry = createNutGeometry();
+        if (p.panel) geometry = createPanelGeometry(contours[p.panel], p);
+        else if (p.instances) geometry = createNutGeometry();
         else geometry = cache.get(p.asset!)!;
-        const color =
-          p.category === "body"
-            ? selection.color === "WH"
-              ? 0xf8f6ee
-              : 0x282c31
-            : p.category === "bar"
-              ? insertColors.bar
-              : p.category === "nut"
-                ? insertColors.nut
-                : 0xc4c8cc;
-        const material = new THREE.MeshStandardMaterial({
-          color,
-          roughness: p.category === "panel" ? 0.5 : 0.7,
-          metalness: p.category === "panel" || p.category === "nut" ? 0.65 : 0,
-        });
-        const materials = p.panel
-          ? [
-              material,
-              new THREE.MeshStandardMaterial({
-                color: 0x202124,
-                roughness: 0.7,
-              }),
-            ]
-          : material;
+        const surfaces = createPartMaterials(p.category, selection.color);
+        const materials = surfaces.length === 1 ? surfaces[0] : surfaces;
         const mesh = p.instances
           ? new THREE.InstancedMesh(geometry, materials, p.instances.length)
           : new THREE.Mesh(geometry, materials);

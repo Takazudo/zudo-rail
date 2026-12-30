@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "title": "ナイロンバー 60HP",
+  "background": "slate",
+  "sources": [
+    {
+      "id": "model",
+      "url": "bar-60.glb"
+    }
+  ],
+  "layers": [
+    {
+      "id": "part",
+      "label": "ナイロンバー 60HP",
+      "match": "*"
+    }
+  ],
+  "parts": {
+    "bar-60": {
+      "label": "ナイロンバー 60HP",
+      "facts": [
+        [
+          "材質",
+          "黒 / JLC3DP ナイロン（本体樹脂とは別）"
+        ],
+        [
+          "元データ",
+          "cad/rails/bar-60hp.stl"
+        ],
+        [
+          "座り位置",
+          "溝寸法からの推定（実機未検証）"
+        ]
+      ]
+    }
+  }
+}

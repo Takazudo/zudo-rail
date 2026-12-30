@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "title": "ナイロンバーレール single 40HP",
+  "background": "slate",
+  "sources": [
+    {
+      "id": "model",
+      "url": "rail-ny-single-40.glb"
+    }
+  ],
+  "layers": [
+    {
+      "id": "part",
+      "label": "ナイロンバーレール single 40HP",
+      "match": "*"
+    }
+  ],
+  "parts": {
+    "rail-ny-single-40": {
+      "label": "ナイロンバーレール single 40HP",
+      "facts": [
+        [
+          "材質",
+          "9000HE Resin / 白"
+        ],
+        [
+          "元データ",
+          "cad/rails/nylon-single-v3-40hp.stl"
+        ]
+      ]
+    }
+  }
+}

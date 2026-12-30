@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "title": "サイドフレーム 3U",
+  "background": "slate",
+  "sources": [
+    {
+      "id": "model",
+      "url": "side-frame-3u.glb"
+    }
+  ],
+  "layers": [
+    {
+      "id": "part",
+      "label": "サイドフレーム 3U",
+      "match": "*"
+    }
+  ],
+  "parts": {
+    "side-frame-3u": {
+      "label": "サイドフレーム 3U",
+      "facts": [
+        [
+          "材質",
+          "アルミPCB 1.6 mm / 左右各1枚"
+        ],
+        [
+          "元データ",
+          "cad/panels/zb-side-frame-3u/zd-side-frame-3u.kicad_pcb"
+        ]
+      ]
+    }
+  }
+}

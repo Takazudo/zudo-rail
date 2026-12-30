@@ -1,35 +1,30 @@
 {
-  "name": "zudo-rail-preview",
+  "name": "zudo-rail",
   "private": true,
   "version": "0.1.0",
   "type": "module",
   "packageManager": "pnpm@11.19.0",
   "engines": {
-    "node": ">=22"
+    "node": ">=26.15.0"
   },
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --host 0.0.0.0",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "test:browser": "playwright test",
-    "format": "prettier --write src tests index.html",
-    "lint": "eslint src tests",
-    "check:assets": "node scripts/check-assets.mjs"
-  },
-  "dependencies": {
-    "three": "0.186.1"
+    "dev": "pnpm --dir doc dev",
+    "build": "zudo-circuit-doc models && zudo-circuit-doc generate && pnpm --dir doc build",
+    "check": "zudo-circuit-doc check && pnpm --dir doc check && pnpm --dir preview typecheck && pnpm --dir preview lint && pnpm check:assets",
+    "check:assets": "node tools/check-assets.mjs && python3 tools/audit-stl.py --check",
+    "check:site": "zudo-circuit-doc check-built && zudo-circuit-doc scan && pnpm --dir doc check:links -- --strict-anchors --strict-broken",
+    "test": "pnpm --dir preview test",
+    "test:browser": "pnpm --dir preview test:browser",
+    "preview:dev": "pnpm --dir preview dev",
+    "preview:build": "pnpm --dir preview build",
+    "preview:serve": "pnpm --dir preview serve",
+    "format": "pnpm --dir preview format",
+    "cad:transforms": "node tools/record-transforms.mjs && pnpm --dir preview exec prettier --write ../cad/assembly-transforms.json",
+    "circuit:check": "zudo-circuit-doc validate",
+    "circuit:generate": "zudo-circuit-doc generate",
+    "circuit:doctor": "zudo-circuit-doc doctor"
   },
   "devDependencies": {
-    "@playwright/test": "1.64.1",
-    "@types/node": "26.6.5",
-    "@types/three": "0.186.0",
-    "eslint": "10.12.0",
-    "prettier": "3.9.10",
-    "typescript": "5.9.3",
-    "typescript-eslint": "8.71.2",
-    "vite": "8.3.4",
-    "vitest": "5.0.5"
+    "@takazudo/zudo-circuit-doc": "0.7.1"
   }
 }

@@ -1,0 +1,36 @@
+---
+title: プロジェクト概要
+description: ZUDO RAIL が何であるか、商品の範囲、現在の状態、このサイトの読み方。
+sidebar_position: 1
+---
+
+ZUDO RAIL は、ユーロラックモジュールを取り付けるレールの組立セットです。高さ（3U / 7U）、幅（40HP / 60HP）、固定方式（NY / NU）を組み合わせた8構成があります。
+
+- **NY**: 白の9000HE Resin本体と黒のナイロンバー（`zudo-rail-v2-nylon` ナイロンバーレール、NY-WH）
+- **NU**: 黒のJLC Black Resin本体と銀色のM3スライドナット（`zudo-rail-v2-nuts` 金属ナットレール、NU-BK）
+
+:::warning
+開発中の記録です。製造承認版ではなく、実機での嵌合・強度は未検証です。
+:::
+
+## 現在の状態
+
+| 対象 | 状態 |
+| --- | --- |
+| レール本体・バー | 製造用STLを `cad/rails/` に保存。寸法とSHA-256は `cad/asset-manifest.json` に記録 |
+| サイドフレーム・パッド | KiCad原本を `cad/panels/` に保存。外形はEdge.Cutsから抽出 |
+| スライドナット | 実CADは未取得。商品写真と溝断面に基づく表示用近似 |
+| 組立配置 | 全8構成の変換行列を `cad/assembly-transforms.json` に記録 |
+| 実機組立 | 未検証 |
+
+外箱、10BOX、価格は対象外です。
+
+## このサイトの読み方
+
+- [カタログ](/docs/catalog/): 部品と商品の一覧
+- [組立](/docs/assembly/): 部品の組み合わせと、配置の根拠
+- [決定](/docs/decisions/): 採用した選択とその理由
+- [検証](/docs/verification/): 確認した範囲と限界
+- [進め方](./how-we-work.mdx): フォルダ構成、コマンド、守ること
+- [組立プレビュー](./preview-app.mdx): 構成を切り替えて見るアプリ
+- [次の作業](./next-actions.mdx): 未解決の問いと次の一手

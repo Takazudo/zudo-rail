@@ -1,5 +1,21 @@
-.DS_Store
+# Dependencies and build output
 node_modules/
 dist/
+doc/.zfb/
+doc/.zfb-build/
 test-results/
 playwright-report/
+
+# Runtime caches (generated MDX and preflight are committed)
+.zudo-doc/
+.circuit-cache/
+
+# Regenerated from .claude/ on every doc build, check and dev
+doc/src/content/docs/claude/
+doc/src/content/docs/claude-md/
+doc/src/content/docs/claude-commands/
+doc/src/content/docs/claude-skills/
+doc/src/content/docs/claude-agents/
+
+*.log
+.DS_Store

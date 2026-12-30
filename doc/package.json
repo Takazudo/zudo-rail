@@ -1,0 +1,36 @@
+{
+  "name": "zudo-rail-doc",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26.15.0"
+  },
+  "scripts": {
+    "dev": "zudo-circuit-doc generate --config ../circuit.config.ts && run-parallel dev:zfb dev:history dev:circuit dev:sources",
+    "build": "zfb build",
+    "preview": "zfb preview",
+    "check": "zfb check",
+    "check:links": "node scripts/check-links.js",
+    "dev:zfb": "zfb dev",
+    "dev:zfb:network": "zfb dev --host 0.0.0.0",
+    "dev:network": "run-parallel dev:zfb:network dev:history dev:circuit dev:sources",
+    "dev:history": "doc-history-server --port 4322 --content-dir src/content/docs",
+    "dev:sources": "zudo-doc sources watch",
+    "dev:circuit": "zudo-circuit-doc generate --watch --config ../circuit.config.ts"
+  },
+  "dependencies": {
+    "@takazudo/zfb": "10.2.0",
+    "@takazudo/zfb-runtime": "10.2.0",
+    "@takazudo/zfb-md-wasm": "10.2.0",
+    "@takazudo/zudo-doc": "19.3.1",
+    "@takazudo/zudo-doc-history-server": "19.3.1",
+    "@takazudo/zudo-circuit-doc": "0.7.1",
+    "zod": "^4.3.6",
+    "diff": "^8.0.4 || ^9.0.0 || ^10.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "@types/node": "^26.6.12"
+  }
+}

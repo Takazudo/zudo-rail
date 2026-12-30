@@ -19,3 +19,6 @@ doc/src/content/docs/claude-agents/
 
 *.log
 .DS_Store
+
+# Cloudflare deployment build output
+/tools/cf-docs/.cloudflare/

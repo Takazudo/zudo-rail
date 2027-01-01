@@ -3,3 +3,5 @@ packages:
 minimumReleaseAge: 0
 allowBuilds:
   workerd: true
+trustPolicyExclude:
+  - '@takazudo/*'
